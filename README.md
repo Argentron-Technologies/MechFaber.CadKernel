@@ -1,6 +1,6 @@
 # MechFaber.CadKernel
 
-One interface to boundary-representation (B-rep) CAD kernels, with bindings for .NET, Python and C.
+One interface to boundary-representation (B-rep) CAD kernels, with bindings for .NET and C.
 [MechFaber](https://mechfaber.com) builds on it, and so does
 `mechfaber-build123d`, a kernel-independent implementation of build123d.
 
@@ -8,7 +8,9 @@ One interface to boundary-representation (B-rep) CAD kernels, with bindings for 
 |---|---|---|---|
 | `MechFaber.CadKernel.SolidCore` | [solidcore](https://github.com/tangency-labs/solidcore) | .NET 11 | LGPL-2.1 |
 | `MechFaber.CadKernel.OCCT` | Open CASCADE Technology 8 | .NET 10 | LGPL-2.1 |
-| `mechfaber-cad-kernel` | solidcore | Python 3.10 and later | LGPL-2.1 |
+
+The Python packages are in the repository mechfaber-build123d: the interface, the solidcore adapter and
+build123d. The adapter is built from the Rust code here.
 
 The platforms are Windows x64, Linux x64 and macOS on Apple silicon.
 
@@ -20,17 +22,16 @@ The platforms are Windows x64, Linux x64 and macOS on Apple silicon.
 | `Adapters/SolidCore` | The contract on solidcore, with glTF, STL and IGES exchange, Draco compression and the interference scene |
 | `Bindings/DotNet/SolidCore` | `MechFaber.CadKernel.SolidCore` and its native library |
 | `Bindings/DotNet/OCCT` | `MechFaber.CadKernel.OCCT` and its native library, over OCCT itself |
-| `Bindings/Python` | `mechfaber_cad_kernel`; [ADAPTERS.md](Bindings/Python/ADAPTERS.md) says how to add a kernel |
 | `Bindings/CABI` | The contract as a C interface |
 | `third_party` | Draco, and the OCCT fork that `MechFaber.CadKernel.OCCT` is built from (submodules) |
 
 ## Build and test the solidcore side
 
-You need Rust, a C++ compiler, the .NET 11 SDK, and Python 3.10 or later for the Python module.
+You need Rust, a C++ compiler and the .NET 11 SDK.
 
 ```sh
 git submodule update --init third_party/draco
-cargo build --release -p solidcore-ffi -p mfcad-py -p mfcad-ffi
+cargo build --release -p solidcore-ffi -p mfcad-ffi
 cargo test --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
 dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release
 ```

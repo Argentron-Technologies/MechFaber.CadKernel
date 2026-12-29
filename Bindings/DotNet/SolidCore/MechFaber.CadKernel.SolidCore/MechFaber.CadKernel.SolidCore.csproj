@@ -47,8 +47,8 @@
           Pack="true" PackagePath="runtimes/osx-arm64/native/" Visible="false" />
     <None Include="$(SolidCoreDistNative)linux-x64/libsolidcore_native.so" Condition="Exists('$(SolidCoreDistNative)linux-x64/libsolidcore_native.so')"
           Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
-    <!-- the licences of what the native libraries hold (tools/third_party_licenses.py) -->
-    <None Include="$(MSBuildThisFileDirectory)../../../Python/licenses/*" Pack="true" PackagePath="licenses/" Visible="false" />
+    <!-- the licences of what the native libraries hold -->
+    <None Include="$(MSBuildThisFileDirectory)../../../Adapters/SolidCore/licenses/*" Pack="true" PackagePath="licenses/" Visible="false" />
   </ItemGroup>
   <!-- A package without all three native libraries would fail at runtime on the missing platforms. A Windows-only
        package (MechFaber desktop) is asked for explicitly: dotnet pack -p:SolidCoreWindowsOnly=true. -->

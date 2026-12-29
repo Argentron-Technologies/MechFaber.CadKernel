@@ -2,11 +2,10 @@
 resolver = "2"
 members = [
     "Abstraction",                   # mfcad-kernel: the ICadKernel trait
-    "Adapters/SolidCore/adapter",    # mfcad-solidcore: SolidcoreKernel (shared by Python and .NET)
+    "Adapters/SolidCore/adapter",    # mfcad-solidcore: SolidcoreKernel (shared by .NET, C and Python)
     "Adapters/SolidCore/exchange",   # solidcore-exchange: glTF/STL/3MF writers
     "Adapters/SolidCore/scene",      # solidcore-scene
     "Adapters/SolidCore/draco",      # solidcore-draco: Draco mesh compression
-    "Bindings/Python/native",        # mfcad-py: mechfaber_cad_kernel._native
     "Bindings/CABI",                 # mfcad-ffi: C ABI over the trait (mfcad_native)
     "Bindings/DotNet/SolidCore/native", # solidcore-ffi: MechFaber.CadKernel.SolidCore's native library (solidcore_native)
 ]
@@ -26,7 +25,7 @@ solidcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "
 solidcore-tess = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
 solidcore-step = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
 solidcore-convert = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-# The allocator of both shipped libraries. local_dynamic_tls: on Linux they are loaded at run time (dlopen).
+# The allocator of the shipped library. local_dynamic_tls: on Linux they are loaded at run time (dlopen).
 mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls"] }
 
 # Day-to-day builds and every test gate: optimised, but incremental and split into 256 codegen units, so a change to
