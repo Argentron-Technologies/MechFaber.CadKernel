@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>MechFaber.CadKernel.SolidCore.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit.v3" Version="3.1.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MechFaber.CadKernel.SolidCore\MechFaber.CadKernel.SolidCore.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <!-- STEP assemblies written by build123d (OCCT/XCAF), shared with the Rust tests of solidcore-exchange. -->
+  <ItemGroup>
+    <None Include="..\..\..\..\Adapters\SolidCore\exchange\tests\data\*.step" Link="Fixtures\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Fixtures\*.scbrep" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

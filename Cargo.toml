@@ -1,0 +1,57 @@
+[workspace]
+resolver = "2"
+members = [
+    "Abstraction",                   # mfcad-kernel: the ICadKernel trait
+    "Adapters/SolidCore/adapter",    # mfcad-solidcore: SolidcoreKernel (shared by Python and .NET)
+    "Adapters/SolidCore/exchange",   # solidcore-exchange: glTF/STL/3MF writers
+    "Adapters/SolidCore/scene",      # solidcore-scene
+    "Adapters/SolidCore/draco",      # solidcore-draco: Draco mesh compression
+    "Bindings/Python/native",        # mfcad-py: mechfaber_cad_kernel._native
+    "Bindings/CABI",                 # mfcad-ffi: C ABI over the trait (mfcad_native)
+    "Bindings/DotNet/SolidCore/native", # solidcore-ffi: MechFaber.CadKernel.SolidCore's native library (solidcore_native)
+]
+exclude = ["third_party"]
+
+[workspace.package]
+edition = "2021"
+license = "LGPL-2.1-only"
+version = "0.3.6"
+
+[workspace.dependencies]
+# The solidcore kernel, from its public repository at a pinned commit. To build on another copy of it, name that
+# copy in a [patch] section of .cargo/config.toml (git-ignored); see README.md.
+solidcore = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+solidcore-ops = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+solidcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+solidcore-tess = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+solidcore-step = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+solidcore-convert = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+# The allocator of both shipped libraries. local_dynamic_tls: on Linux they are loaded at run time (dlopen).
+mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls"] }
+
+# Day-to-day builds and every test gate: optimised, but incremental and split into 256 codegen units, so a change to
+# the (1.2M-line) kernel crate recompiles only what changed (measured on the Mac mini: a kernel-change rebuild
+# 145 s -> 14 s; a full build is ~2.5 min either way). Shipping binaries use `dist`, which is this, stripped.
+[profile.release]
+incremental = true
+codegen-units = 256
+
+# Shipping binaries (`cargo build --profile dist ...`): the release profile, stripped. Until 2026-12-26 it was fat LTO
+# with one codegen unit: 31 min on one core for 4% of run time (12 real parts, results the same to the last bit),
+# where the mimalloc allocator gives 16% for nothing. `incremental` is also what keeps the kernel crate's build short:
+# without it rustc inlines at the MIR level through all of its 1.3M lines, 4 min on one core. Unwinding stays on: the
+# C ABI and the Python binding catch kernel panics at the boundary.
+[profile.dist]
+inherits = "release"
+opt-level = 3
+strip = "symbols"
+panic = "unwind"
+debug = false
+
+# Optimised for size instead of speed: whole-program LTO and one codegen unit drop the kernel code a binary never calls.
+[profile.dist-small]
+inherits = "dist"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+incremental = false

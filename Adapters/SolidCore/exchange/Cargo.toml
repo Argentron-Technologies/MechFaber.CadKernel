@@ -1,0 +1,15 @@
+[package]
+name = "solidcore-exchange"
+description = "File exchange for solidcore bodies: glTF/GLB (with Draco) write and read, STL write, IGES read and write"
+# 2024: the IGES code ported from SolidCraft uses let chains.
+edition = "2024"
+license.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+solidcore-record.workspace = true
+solidcore-step.workspace = true
+solidcore-tess.workspace = true
+solidcore-draco = { path = "../draco" }
+serde_json = "1"

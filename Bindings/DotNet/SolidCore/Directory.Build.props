@@ -1,0 +1,35 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!-- The prebuilt native library (solidcore-ffi, crate name solidcore_native).
+       Override with -p:SolidCoreNativePath=... ; the default is the repository's cargo release
+       output, and failing that the main checkout's. Nothing here builds Rust. -->
+  <!-- The file name and runtime id follow the build machine's OS (cargo names the library per platform; the .NET
+       host resolves "solidcore_native" to these names). -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <SolidCoreNativeFile>solidcore_native.dll</SolidCoreNativeFile>
+    <SolidCoreNativeRidDefault>win-x64</SolidCoreNativeRidDefault>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('OSX'))">
+    <SolidCoreNativeFile>libsolidcore_native.dylib</SolidCoreNativeFile>
+    <SolidCoreNativeRidDefault>osx-arm64</SolidCoreNativeRidDefault>
+  </PropertyGroup>
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('Linux'))">
+    <SolidCoreNativeFile>libsolidcore_native.so</SolidCoreNativeFile>
+    <SolidCoreNativeRidDefault>linux-x64</SolidCoreNativeRidDefault>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SolidCoreNativePath Condition="'$(SolidCoreNativePath)' == ''">$(MSBuildThisFileDirectory)../../../target/release/$(SolidCoreNativeFile)</SolidCoreNativePath>
+    <SolidCoreNativeRid Condition="'$(SolidCoreNativeRid)' == ''">$(SolidCoreNativeRidDefault)</SolidCoreNativeRid>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,15 @@
+[package]
+name = "mfcad-ffi"
+description = "C ABI over ICadKernel (mfcad_*): the same kernel implementation as the Python binding, for C# and C"
+edition.workspace = true
+license.workspace = true
+version = "0.1.0"
+publish = false
+
+[lib]
+name = "mfcad_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+mfcad-kernel = { path = "../../Abstraction" }
+mfcad-solidcore = { path = "../../Adapters/SolidCore/adapter" }

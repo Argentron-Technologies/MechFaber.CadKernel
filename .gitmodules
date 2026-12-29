@@ -1,0 +1,7 @@
+[submodule "draco"]
+	path = third_party/draco
+	url = https://github.com/google/draco.git
+[submodule "occt"]
+	path = third_party/OCCT
+	url = https://github.com/Argentron-Technologies/OCCT.git
+	branch = release/8.0.2-fixes

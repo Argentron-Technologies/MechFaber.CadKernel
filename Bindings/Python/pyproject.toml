@@ -1,0 +1,33 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "mechfaber-cad-kernel"
+version = "1.2.13"
+description = "One Python interface to B-rep CAD kernels: the contract kernel adapters implement, and the solidcore kernel behind it"
+requires-python = ">=3.10"
+license = "LGPL-2.1-only AND Apache-2.0"
+# written by tools/third_party_licenses.py
+license-files = ["licenses/*"]
+classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3"]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+# The package is pure Python (src/mechfaber_cad_kernel, and cadkernel: the deprecated alias of the old name, 0.3.0
+# only) plus one native module, mechfaber_cad_kernel._native (crate mfcad-py, a member of the repository's Cargo
+# workspace: ICadKernel with the solidcore implementation linked in), so the wheels are per platform (abi3).
+# In a source checkout: `cargo build --release -p mfcad-py` and copy target/release/lib_native.dylib (macOS),
+# lib_native.so (Linux) or _native.dll (Windows) to src/mechfaber_cad_kernel/_native.abi3.so (_native.pyd on
+# Windows).
+[tool.maturin]
+profile = "dist"
+compatibility = "manylinux_2_28"
+manifest-path = "native/Cargo.toml"
+python-source = "src"
+module-name = "mechfaber_cad_kernel._native"
+features = ["pyo3/extension-module"]
+python-packages = ["cadkernel"]
+exclude = ["**/__pycache__/**"]

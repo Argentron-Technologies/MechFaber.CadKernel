@@ -1,0 +1,11 @@
+[package]
+name = "mfcad-kernel"
+description = "ICadKernel: the kernel-neutral B-rep interface (handles, placements, columns, lineage, errors, capabilities) and its conformance suite"
+edition.workspace = true
+license.workspace = true
+version = "0.1.0"
+publish = false
+
+# No kernel and no binding dependency: implementations (mfcad-solidcore, ...) depend on this crate, and the
+# bindings (mfcad-py, mfcad-ffi) expose it. Plain Rust types only.
+[dependencies]

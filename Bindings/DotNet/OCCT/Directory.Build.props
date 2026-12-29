@@ -1,0 +1,49 @@
+﻿<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- The public surface is hand-authored, so hold it to a high bar. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-Recommended</AnalysisLevel>
+    <!-- Every P/Invoke must be source-generated; CA1401/SYSLIB1054 catch a
+         hand-rolled DllImport slipping back in. -->
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <EnableSingleFileAnalyzer>true</EnableSingleFileAnalyzer>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Bump on EVERY content change. NuGet caches an extracted package by
+         id+version under ~/.nuget/packages, so repacking different content under a
+         version that has already been restored anywhere serves the OLD assembly and
+         native libraries with no warning. -->
+    <Version>8.0.2-mf.3</Version>
+    <Authors>Argentron Technologies</Authors>
+    <Product>MechFaber.CadKernel.OCCT</Product>
+    <PackageLicenseExpression>LGPL-2.1-only</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+  </PropertyGroup>
+
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MechFaber.CadKernel.OCCT</AssemblyName>
+    <RootNamespace>MechFaber.CadKernel.OCCT</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>MechFaber.CadKernel.OCCT</PackageId>
+    <Description>
+      Cross-platform .NET bindings for Open CASCADE Technology 8.0.1, over a flat C
+      ABI. Measurement, tessellation, feature recognition and exchange.
+    </Description>
+    <PackageTags>occt;opencascade;cad;brep;step;iges;stl;gltf;geometry;3d</PackageTags>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <!-- Native runtime assets.
+       On .NET 10 the host resolves runtimes/<rid>/native/ straight out of deps.json,
+       so no .targets file and no manual LoadLibrary is required.
+       artifacts/native/<rid>/ is populated by build/build-native.ps1. -->
+  <ItemGroup>
+    <!-- ../../ resolves to Bindings/DotNet/OCCT, which is where the build scripts
+         stage each RID. -->
+    <_NativeRuntime Include="$(MSBuildThisFileDirectory)../../artifacts/native/**/*" />
+
+    <!-- PackagePath must name the FILE, not just the directory. When it ends in a
+         directory, NuGet appends %(RecursiveDir) a SECOND time and produces
+         runtimes/linux-x64/native/linux-x64/libocct_shim.so, which the host never
+         probes. Every consumer then gets DllNotFoundException while the package
+         itself looks correctly populated.
+         %(Filename)%(Extension) splits on the LAST dot, so libTKDE.so.8.0
+         round-trips intact. -->
+    <None Include="@(_NativeRuntime)"
+          Pack="true"
+          PackagePath="runtimes/%(RecursiveDir)native/%(Filename)%(Extension)"
+          CopyToOutputDirectory="Never" />
+  </ItemGroup>
+
+  <!-- For local F5 debugging, drop the host RID's natives next to the test binaries.
+       Packaging uses the block above instead. -->
+  <ItemGroup Condition="'$(OcctLocalNativeDir)' != ''">
+    <None Include="$(OcctLocalNativeDir)/**/*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>%(Filename)%(Extension)</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,27 @@
+# Normalise line endings in the repository to LF, and let each checkout use its
+# platform's convention. Without this, a Windows checkout commits CRLF, a WSL
+# checkout commits LF, and every file shows as wholly rewritten in the diff --
+# which is how a real one-line change becomes invisible.
+* text=auto eol=lf
+
+# Shell scripts MUST be LF in the working tree as well as in the repository.
+# A CRLF shebang line fails with "bad interpreter: /bin/bash^M", which reads as a
+# missing interpreter rather than a line-ending problem.
+*.sh text eol=lf
+
+# PowerShell tolerates LF, but keep CRLF in the working tree: these are run by
+# hand on Windows and an editor that shows one long line is a nuisance.
+*.ps1 text eol=crlf
+
+# Sources are UTF-8 and several carry non-ASCII deliberately -- the test fixtures
+# use non-ASCII paths on purpose, because a mangled path is the bug they exist to
+# catch. Marking them text keeps them out of any binary-diff heuristic.
+*.cs   text
+*.cpp  text
+*.hpp  text
+*.h    text
+*.cmake text
+*.csproj text
+*.props  text
+*.md     text
+*.yml    text

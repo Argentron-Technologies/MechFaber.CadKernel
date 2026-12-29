@@ -1,0 +1,35 @@
+# build output
+/target/
+/target-prof/
+/bin/
+*.pyd
+*.dll
+*.so
+*.dylib
+*.pdb
+*.whl
+*.egg-info/
+
+# .NET build output
+/Bindings/DotNet/**/bin/
+/Bindings/DotNet/**/obj/
+/Bindings/DotNet/**/TestResults/
+
+# Python caches
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+
+
+# local tool data (agent worktrees)
+/.claude/
+/dist/
+
+# IDE
+.idea/
+
+/.venv/
+
+# local builds on another copy of the kernel
+/.cargo/

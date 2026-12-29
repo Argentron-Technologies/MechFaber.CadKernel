@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MechFaber.CadKernel.SolidCore/MechFaber.CadKernel.SolidCore.csproj" />
+  <Project Path="MechFaber.CadKernel.SolidCore.Tests/MechFaber.CadKernel.SolidCore.Tests.csproj" />
+</Solution>

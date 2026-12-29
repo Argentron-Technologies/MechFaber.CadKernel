@@ -1,0 +1,35 @@
+[package]
+name = "solidcore-ffi"
+description = "C ABI for MechFaber.CadKernel.SolidCore: the solidcore adapter (Adapters/SolidCore) behind C functions"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[lib]
+name = "solidcore_native"
+# cdylib alone: beside an rlib cargo leaves LTO out without a word (dist-small)
+crate-type = ["cdylib"]
+
+# Only the abstraction and the SolidCore adapter folder: every kernel call goes through the adapter.
+[dependencies]
+mfcad-kernel = { path = "../../../../Abstraction" }
+mfcad-solidcore = { path = "../../../../Adapters/SolidCore/adapter" }
+solidcore-exchange = { path = "../../../../Adapters/SolidCore/exchange" }
+solidcore-scene = { path = "../../../../Adapters/SolidCore/scene" }
+# Not used here: the features numpy asks of it in the Python module, so that both libraries share one compiled kernel.
+num-traits = { version = "0.2", features = ["i128"] }
+serde = "1"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+# Not on macOS: there it keeps its data in thread slots that belong to the Swift runtime, and crashed MechFaber.
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+mimalloc.workspace = true
+
+# The tests build their sample bodies with the kernel directly.
+[dev-dependencies]
+solidcore.workspace = true
+solidcore-ops.workspace = true
+solidcore-record.workspace = true
+solidcore-tess.workspace = true
+solidcore-step.workspace = true

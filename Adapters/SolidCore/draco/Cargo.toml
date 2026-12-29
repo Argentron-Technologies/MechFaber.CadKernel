@@ -1,0 +1,13 @@
+[package]
+name = "solidcore-draco"
+description = "Draco mesh compression (Google's reference library, built from source) for glTF export and import"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+links = "draco"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"

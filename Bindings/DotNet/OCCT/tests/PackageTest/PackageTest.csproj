@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Consumes the PACKAGE, never a ProjectReference.
+       That distinction is the entire point of this project. A ProjectReference
+       copies the native files next to the output by an MSBuild rule we control,
+       so it passes even when the package layout is wrong. Only a PackageReference
+       exercises what a real consumer hits: NuGet extracting the package, and the
+       host resolving runtimes/<rid>/native/ out of deps.json.
+       A PackagePath bug once produced runtimes/linux-x64/native/linux-x64/...,
+       which is invisible to every ProjectReference test and a
+       DllNotFoundException for everyone else. -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>packagetest</AssemblyName>
+    <RootNamespace>MechFaber.CadKernel.OCCT.PackageTest</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1303;CA1305</NoWarn>
+
+    <!-- Restore from the local feed only; see nuget.config beside this file. -->
+    <RestoreSources>$(MSBuildThisFileDirectory)../../artifacts/nupkg</RestoreSources>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MechFaber.CadKernel.OCCT" Version="8.0.2-mf.3" />
+  </ItemGroup>
+
+</Project>
+
+
+
+
+
+
+
+
+
+
+
+
+

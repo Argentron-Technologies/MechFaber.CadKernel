@@ -1,0 +1,17 @@
+[package]
+name = "solidcore-scene"
+description = "Assembly interference scene over triangle meshes: per-part BVHs queried pairwise for overlap, clearance, overlap volume, swept clearance and directional casts"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[features]
+default = ["parallel"]
+# Runs independent part pairs on rayon's pool. Ignored on wasm32, where queries run serially.
+parallel = ["dep:rayon"]
+
+[dependencies]
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { version = "1.12", optional = true }

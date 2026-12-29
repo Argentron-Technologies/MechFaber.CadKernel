@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>geombench</AssemblyName>
+    <RootNamespace>MechFaber.CadKernel.OCCT.Smoke</RootNamespace>
+    <IsPackable>false</IsPackable>
+
+    <!-- Test code is not public API, so the documentation and globalization rules that
+         earn their keep on the library only produce noise here. Everything that guards
+         the ABI itself (AOT, trim, single-file, SYSLIB1054) stays on. -->
+    <NoWarn>$(NoWarn);CA1303;CA1305;CA1307;CA1861;CA5394</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/MechFaber.CadKernel.OCCT/MechFaber.CadKernel.OCCT.csproj" />
+  </ItemGroup>
+
+</Project>

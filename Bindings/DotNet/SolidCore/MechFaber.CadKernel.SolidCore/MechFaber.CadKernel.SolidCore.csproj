@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>MechFaber.CadKernel.SolidCore</AssemblyName>
+    <RootNamespace>MechFaber.CadKernel.SolidCore</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>MechFaber.CadKernel.SolidCore</PackageId>
+    <Version>0.3.6</Version>
+    <Authors>Argentron Technologies</Authors>
+    <PackageLicenseExpression>LGPL-2.1-only AND Apache-2.0</PackageLicenseExpression>
+    <Description>
+      .NET bindings for the solidcore B-rep kernel over its C ABI (solidcore_native): exact
+      modelling, certified measurement, booleans, blends, tessellation and STEP exchange.
+    </Description>
+    <PackageTags>solidcore;cad;brep;step;geometry;3d;kernel</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="MechFaber.CadKernel.SolidCore.Tests" />
+  </ItemGroup>
+
+  <!-- Native runtime asset. Packed as runtimes/<rid>/native/ (the host resolves it from
+       deps.json), and copied next to the binaries of anything that references this project so
+       tests and local debugging find it. -->
+  <!-- The local build (this machine's platform) is copied next to tests and apps for development; it is not
+       packed. The package carries the release builds of every platform from ../../../../dist/native/<rid>/
+       (built on each platform from Bindings/DotNet/SolidCore/native with the dist profile), so one `dotnet pack` makes a package for all of them. -->
+  <ItemGroup Condition="Exists('$(SolidCoreNativePath)')">
+    <None Include="$(SolidCoreNativePath)"
+          Link="$(SolidCoreNativeFile)"
+          Pack="false"
+          CopyToOutputDirectory="PreserveNewest"
+          Visible="false" />
+  </ItemGroup>
+  <PropertyGroup>
+    <SolidCoreDistNative>$(MSBuildThisFileDirectory)../../../../dist/native/</SolidCoreDistNative>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(SolidCoreDistNative)win-x64/solidcore_native.dll" Condition="Exists('$(SolidCoreDistNative)win-x64/solidcore_native.dll')"
+          Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
+    <None Include="$(SolidCoreDistNative)osx-arm64/libsolidcore_native.dylib" Condition="Exists('$(SolidCoreDistNative)osx-arm64/libsolidcore_native.dylib')"
+          Pack="true" PackagePath="runtimes/osx-arm64/native/" Visible="false" />
+    <None Include="$(SolidCoreDistNative)linux-x64/libsolidcore_native.so" Condition="Exists('$(SolidCoreDistNative)linux-x64/libsolidcore_native.so')"
+          Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
+    <!-- the licences of what the native libraries hold (tools/third_party_licenses.py) -->
+    <None Include="$(MSBuildThisFileDirectory)../../../Python/licenses/*" Pack="true" PackagePath="licenses/" Visible="false" />
+  </ItemGroup>
+  <!-- A package without all three native libraries would fail at runtime on the missing platforms. A Windows-only
+       package (MechFaber desktop) is asked for explicitly: dotnet pack -p:SolidCoreWindowsOnly=true. -->
+  <Target Name="SolidCoreCheckNatives" BeforeTargets="GenerateNuspec">
+    <Error Condition="'$(SolidCoreWindowsOnly)' == 'true' and !Exists('$(SolidCoreDistNative)win-x64/solidcore_native.dll')"
+           Text="dist/native/win-x64 must hold solidcore_native.dll (cargo build --profile dist -p solidcore-ffi) before packing" />
+    <Error Condition="'$(SolidCoreWindowsOnly)' != 'true' and (!Exists('$(SolidCoreDistNative)win-x64/solidcore_native.dll') or !Exists('$(SolidCoreDistNative)osx-arm64/libsolidcore_native.dylib') or !Exists('$(SolidCoreDistNative)linux-x64/libsolidcore_native.so'))"
+           Text="dist/native/{win-x64,osx-arm64,linux-x64} must all hold the native library before packing: build each with cargo build --profile dist -p solidcore-ffi (or pack for Windows alone with -p:SolidCoreWindowsOnly=true)" />
+  </Target>
+
+</Project>
