@@ -36,7 +36,8 @@ fn sources(dir: &Path, out: &mut Vec<PathBuf>) {
 
 fn main() {
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").expect("manifest dir"));
-    let root = manifest.join("../../../third_party/draco");
+    // Up by parent(), not "../": the unresolved path is longer, and Draco's names come near Windows' 260 characters.
+    let root = manifest.ancestors().nth(3).expect("the repository root").join("third_party/draco");
     let src = root.join("src");
     assert!(
         src.join("draco/compression/encode.h").exists(),
