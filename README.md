@@ -6,7 +6,7 @@ One interface to boundary-representation (B-rep) CAD kernels, with bindings for 
 
 | Package | Kernel | For | Licence |
 |---|---|---|---|
-| `MechFaber.CadKernel.SolidCore` | [solidcore](https://github.com/tangency-labs/solidcore) | .NET 11 | LGPL-2.1 |
+| `MechFaber.CadKernel.SolidCore` | [solidcore](https://github.com/Argentron-Technologies/solidcore) | .NET 11 | LGPL-2.1 |
 | `MechFaber.CadKernel.OCCT` | Open CASCADE Technology 8 | .NET 10 | LGPL-2.1 |
 
 The Python packages are in the repository mechfaber-build123d: the interface, the solidcore adapter and
@@ -36,18 +36,16 @@ cargo test --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfca
 dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release
 ```
 
-This builds on the public solidcore, at the commit `Cargo.toml` pins. The packages we release are built on
-our own copy, which adds fixes and speed-ups, so a few results can differ. To build on another copy, name it
-in `.cargo/config.toml`, which git ignores:
+This builds on [our solidcore](https://github.com/Argentron-Technologies/solidcore), at the commit `Cargo.toml`
+pins: [the original](https://github.com/tangency-labs/solidcore) with the fixes and speed-ups its
+`kernel-fixes.md` lists. To build on another copy of it, name that copy in `.cargo/config.toml`, which git
+ignores:
 
 ```toml
-[patch."https://github.com/tangency-labs/solidcore"]
+[patch."https://github.com/Argentron-Technologies/solidcore"]
 solidcore = { path = "/path/to/solidcore/crates/solidcore" }
 # the same for solidcore-ops, -record, -tess, -step and -convert
 ```
-
-If that kernel has `Body::validity_failure`, add `--features mfcad-solidcore/remembered-checks` to the build: a
-check the kernel already ran is then not run again.
 
 ## Build the OCCT side
 

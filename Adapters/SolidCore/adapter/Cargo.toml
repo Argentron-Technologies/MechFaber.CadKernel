@@ -6,10 +6,6 @@ license.workspace = true
 version = "0.1.0"
 publish = false
 
-[features]
-# For a kernel whose Body::validity_failure remembers a check it already ran. The public solidcore has no such method.
-remembered-checks = []
-
 [dependencies]
 mfcad-kernel = { path = "../../../Abstraction" }
 solidcore.workspace = true

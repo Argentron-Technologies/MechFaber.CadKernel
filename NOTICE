@@ -10,8 +10,9 @@ solidcore (https://github.com/tangency-labs/solidcore), Copyright (c) 2026 The
 solidcore contributors, Apache License 2.0. It is a Rust port of the SMLib and
 SM_API components of USD BRep, Copyright (c) 2020-2026 NVIDIA CORPORATION &
 AFFILIATES, Apache License 2.0. Adapters/SolidCore is built on it. The binary
-packages contain a solidcore modified by Argentron Technologies; their licenses
-folder holds its full notice.
+packages contain a solidcore modified by Argentron Technologies
+(https://github.com/Argentron-Technologies/solidcore); their licenses folder
+holds its full notice.
 
 SolidCraft, Copyright (c) the SolidCraft authors, MIT OR Apache-2.0, used here
 under the Apache License 2.0. The IGES reader and writer, the GLB container,

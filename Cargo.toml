@@ -17,14 +17,14 @@ license = "LGPL-2.1-only"
 version = "0.3.6"
 
 [workspace.dependencies]
-# The solidcore kernel, from its public repository at a pinned commit. To build on another copy of it, name that
-# copy in a [patch] section of .cargo/config.toml (git-ignored); see README.md.
-solidcore = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-solidcore-ops = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-solidcore-record = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-solidcore-tess = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-solidcore-step = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
-solidcore-convert = { git = "https://github.com/tangency-labs/solidcore", rev = "ab62149181c1005fd097d349c687e8b4fa26adac" }
+# The solidcore kernel with Argentron's fixes and speed-ups (kernel-fixes.md there), at a pinned commit. To build on
+# another copy of it, name that copy in a [patch] section of .cargo/config.toml (git-ignored); see README.md.
+solidcore = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
+solidcore-ops = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
+solidcore-record = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
+solidcore-tess = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
+solidcore-step = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
+solidcore-convert = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
 # The allocator of the shipped library. local_dynamic_tls: on Linux they are loaded at run time (dlopen).
 mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls"] }
 

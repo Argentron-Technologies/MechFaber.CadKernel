@@ -165,16 +165,8 @@ impl SolidcoreKernel {
 
     pub(crate) fn step6bf_check_valid(&self, s: &Shape) -> KResult<Validity> {
         let b = self.body(s)?;
-        // a union's result was checked as it was made: a kernel that remembers it does not run the same check again
-        #[cfg(feature = "remembered-checks")]
+        // a union's result was checked as it was made: the kernel remembers it and does not run the same check again
         let why = ops("check_valid", b.body.validity_failure())?.map(|t| format!("{t:?}"));
-        #[cfg(not(feature = "remembered-checks"))]
-        let why = ops(
-            "check_valid",
-            solidcore_ops::session::measure_body("check_valid", &b.body, |k, br| {
-                Ok(solidcore::topology::brep::validity_failure(k, br)?.map(|t| format!("{t:?}")))
-            }),
-        )?;
         Ok(Validity { valid: why.is_none(), reason: why })
     }
 
