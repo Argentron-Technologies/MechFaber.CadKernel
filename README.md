@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.png" width="100%" alt="MechFaber.CadKernel: one interface to CAD kernels. Beside the title, a bearing flange with four bolt holes, modelled and drawn by the library.">
+  <img src="docs/hero.png" width="100%" alt="MechFaber.CadKernel, part of MechFaber Community: one interface to CAD kernels. Beside the title, a bearing flange with four bolt holes, modelled and drawn by the library.">
 </p>
 
 <p align="center">
@@ -18,7 +18,10 @@
 </p>
 
 **MechFaber.CadKernel puts exact solid modelling behind one interface.** Write your code once, keep the CAD kernel
-replaceable, and get an error instead of an empty part. It is the geometry layer of [MechFaber](https://mechfaber.com).
+replaceable, and get an error instead of an empty part.
+
+It is part of the **MechFaber Community** project, the open-source side of [MechFaber](https://mechfaber.com), and the
+geometry layer MechFaber itself is built on.
 
 ## Model a part
 
@@ -168,4 +171,5 @@ contains or builds on keeps its own licence:
 The text of the Apache License 2.0 is in [Adapters/SolidCore/licenses/LICENSE](Adapters/SolidCore/licenses/LICENSE).
 [NOTICE](NOTICE) has the copyright notices.
 
-MechFaber and its logo are the property of Argentron Technologies Private Limited.
+The MechFaber name and logo are the property of Argentron Technologies Private Limited. The licence above covers the
+code, not the name or the logo.
