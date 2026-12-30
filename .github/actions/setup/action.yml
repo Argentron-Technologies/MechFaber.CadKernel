@@ -1,0 +1,23 @@
+name: Set up the build
+description: Draco, Rust and .NET, and on Linux the memory that compiling solidcore takes
+runs:
+  using: composite
+  steps:
+    # solidcore's kernel is one crate of over a million lines, and rustc needs more memory for it than GitHub's small
+    # Linux machines have: the build was stopped with exit code 143.
+    - name: Add swap
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo fallocate -l 12G /swap-build
+        sudo chmod 600 /swap-build
+        sudo mkswap /swap-build > /dev/null
+        sudo swapon /swap-build
+        nproc; free -h; df -h /
+    - name: Fetch Draco
+      shell: bash
+      run: git submodule update --init --depth 1 third_party/draco
+    - uses: dtolnay/rust-toolchain@8cab4547655b62d0ed0d7dbbfdf65b310593c75c # 1.92.0
+    - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+      with:
+        dotnet-version: 11.0.x
