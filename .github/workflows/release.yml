@@ -1,6 +1,6 @@
 # A tag v1.2.3 builds and tests the native library on each platform, packs MechFaber.CadKernel.SolidCore for all of them,
 # installs that package on each platform as a customer would, and leaves it on a DRAFT release. A person looks at it and
-# publishes it, and only then does publish.yml send it to NuGet.
+# publishes it, and only then does publish.yml send it to GitHub Packages and NuGet.
 # "Run workflow" does the same without a release: the package is on the run's page.
 name: Release
 
