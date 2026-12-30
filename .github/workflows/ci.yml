@@ -1,0 +1,45 @@
+# Builds the solidcore side and runs every test. Pull requests from forks run here too: this workflow has no secrets.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # While the repository is private its minutes are counted (macOS tenfold), so a push tests Linux alone.
+        # "Run workflow" tests all three, and so does every push once the repository is public.
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || !github.event.repository.private) && '["ubuntu-24.04", "windows-2025", "macos-15"]' || '["ubuntu-24.04"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch Draco
+        run: git submodule update --init --depth 1 third_party/draco
+      - uses: dtolnay/rust-toolchain@8cab4547655b62d0ed0d7dbbfdf65b310593c75c # 1.92.0
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - name: Build the native libraries
+        run: cargo build --locked --release -p solidcore-ffi -p mfcad-ffi
+      - name: Rust tests
+        run: cargo test --locked --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
+      - name: .NET tests
+        run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release

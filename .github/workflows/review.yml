@@ -1,0 +1,100 @@
+# An AI agent reviews pull requests, and answers "@claude" comments by people with write access.
+#
+# It reads and comments; it cannot push, approve or merge. GitHub gives pull requests from forks no secrets, so those
+# are reviewed by a person, and CI tests them.
+name: AI review
+
+on:
+  pull_request:
+    types: [opened, ready_for_review, reopened, synchronize]
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+concurrency:
+  # a comment that is not for the agent must not cancel a review that is running
+  group: ai-review-${{ github.event.pull_request.number || github.event.comment.id }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      github.event_name == 'pull_request'
+      && !github.event.pull_request.draft
+      && github.event.pull_request.head.repo.full_name == github.repository
+      && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Without a key there is no review
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY is not set, so the pull request was not reviewed"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_KEY == 'true'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: env.HAS_KEY == 'true'
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          use_sticky_comment: true
+          prompt: |
+            Review pull request ${{ github.event.pull_request.number }} of ${{ github.repository }}, a CAD kernel library
+            whose results people build real parts from. Read the diff with `gh pr diff`, then the code around it.
+
+            Report only problems you have confirmed in the code, each with the input that makes it go wrong:
+            - a wrong shape or number, or a tolerance that hides one
+            - an error that is swallowed, or an operation that falls back to something else without saying so
+            - unsafe code, memory or handles across the C boundary, panics that cross it, and thread safety
+            - a public name or behaviour that changes for users without the README or guide saying so
+            - a fix or feature without a test that would fail without it
+            - code from another project whose licence is not in the README's table and NOTICE
+
+            Put each problem on its line as an inline comment. Then write one summary comment with `gh pr comment`: what
+            the change does in a sentence or two, and how many problems you found. If there are none, say only that.
+            Leave out praise, style and guesses.
+          claude_args: |
+            --model opus
+            --max-turns 60
+            --allowedTools "Read,Grep,Glob,mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*)"
+            --disallowedTools "Edit,Write,NotebookEdit,WebFetch"
+
+  answer:
+    if: >-
+      github.event_name == 'issue_comment'
+      && contains(github.event.comment.body, '@claude')
+      && contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    env:
+      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - name: Without a key there is no answer
+        if: env.HAS_KEY != 'true'
+        run: echo "::notice::ANTHROPIC_API_KEY is not set, so the comment was not answered"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.HAS_KEY == 'true'
+        with:
+          persist-credentials: false
+      - if: env.HAS_KEY == 'true'
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ github.token }}
+          claude_args: |
+            --model opus
+            --max-turns 40
+            --append-system-prompt "You answer questions about this repository in your comment. You cannot change code, push or open pull requests here: when a change is asked for, describe it."
+            --disallowedTools "Edit,Write,NotebookEdit,WebFetch"

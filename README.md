@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Argentron-Technologies/MechFaber.CadKernel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Argentron-Technologies/MechFaber.CadKernel/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: LGPL-2.1" src="https://img.shields.io/badge/licence-LGPL--2.1-c24a0b?style=flat-square"></a>
   <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-1a1c1f?style=flat-square">
   <img alt="Core in Rust" src="https://img.shields.io/badge/core-Rust-1a1c1f?style=flat-square">
@@ -151,6 +152,12 @@ solidcore = { path = "/path/to/solidcore/crates/solidcore" }
 ```
 
 </details>
+
+## Support the project
+
+MechFaber Community is built and maintained by Argentron Technologies. If it is useful to you or your company,
+[sponsor it on GitHub](https://github.com/sponsors/Argentron-Technologies): sponsorship pays for work on the kernel, the
+tests and the three platforms. A clear bug report from a real part helps just as much.
 
 ## Licence
 
