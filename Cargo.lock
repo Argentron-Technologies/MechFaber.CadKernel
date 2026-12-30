@@ -350,14 +350,14 @@ dependencies = [
 
 [[package]]
 name = "solidcore-draco"
-version = "0.3.6"
+version = "0.3.7"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "solidcore-exchange"
-version = "0.3.6"
+version = "0.3.7"
 dependencies = [
  "serde_json",
  "solidcore-draco",
@@ -385,7 +385,7 @@ source = "git+https://github.com/Argentron-Technologies/solidcore?rev=963e6ec987
 
 [[package]]
 name = "solidcore-ffi"
-version = "0.3.6"
+version = "0.3.7"
 dependencies = [
  "mfcad-kernel",
  "mfcad-solidcore",
@@ -519,7 +519,7 @@ dependencies = [
 
 [[package]]
 name = "solidcore-scene"
-version = "0.3.6"
+version = "0.3.7"
 dependencies = [
  "rayon",
 ]

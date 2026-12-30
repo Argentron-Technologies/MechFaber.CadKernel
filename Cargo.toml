@@ -14,7 +14,7 @@ exclude = ["third_party"]
 [workspace.package]
 edition = "2021"
 license = "LGPL-2.1-only"
-version = "0.3.6"
+version = "0.3.7"
 
 [workspace.dependencies]
 # The solidcore kernel with Argentron's fixes and speed-ups (kernel-fixes.md there), at a pinned commit. To build on

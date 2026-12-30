@@ -1,5 +1,6 @@
-# A tag v1.2.3 builds and tests the native library on each platform, packs MechFaber.CadKernel.SolidCore for all of them
-# and leaves it on a DRAFT release. A person looks at it and publishes it. Nothing here sends a package to NuGet.
+# A tag v1.2.3 builds and tests the native library on each platform, packs MechFaber.CadKernel.SolidCore for all of them,
+# installs that package on each platform as a customer would, and leaves it on a DRAFT release. A person looks at it and
+# publishes it, and only then does publish.yml send it to NuGet.
 # "Run workflow" does the same without a release: the package is on the run's page.
 name: Release
 
@@ -37,14 +38,14 @@ jobs:
           name: native-${{ matrix.rid }}
           path: target/dist/${{ matrix.file }}
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
 
   pack:
     needs: native
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    permissions:
-      contents: write # the draft release
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,10 +64,14 @@ jobs:
             mv "incoming/native-$rid/"* "dist/native/$rid/"
           done
       - name: The tag is the package's version
-        if: github.ref_type == 'tag'
+        id: version
         run: |
           version=$(dotnet msbuild Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore -getProperty:Version)
-          test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::The tag is $GITHUB_REF_NAME and the package is $version"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME and the package is $version"
+            exit 1
+          fi
       - name: Pack
         run: dotnet pack Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore -c Release -o out
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -74,8 +79,45 @@ jobs:
           name: package
           path: out/*.nupkg
           if-no-files-found: error
+          retention-days: 7
+
+  install:
+    name: Install and use (${{ matrix.os }})
+    needs: pack
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: feed
+      - name: Run the README's example on the package
+        run: dotnet run --project Bindings/DotNet/SolidCore/PackageTest -c Release "-p:PackageVersion=${{ needs.pack.outputs.version }}" "-p:PackageFeed=${{ github.workspace }}/feed"
+
+  draft:
+    name: Draft release
+    needs: install
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
+          path: out
       - name: Draft release
-        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" out/*.nupkg --draft --generate-notes --verify-tag -R "$GITHUB_REPOSITORY"
