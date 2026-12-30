@@ -56,5 +56,17 @@ or `build-native.sh` on Linux and macOS.
 
 Copyright (c) 2026-27 Argentron Technologies Private Limited.
 
-GNU Lesser General Public License 2.1 ([LICENSE](LICENSE)). [NOTICE](NOTICE) names the work of others in here and
-its licences; solidcore, which the binary packages contain, is under the Apache License 2.0.
+**This repository is under the GNU Lesser General Public License 2.1** ([LICENSE](LICENSE)). Work by others that it
+contains or builds on keeps its own licence:
+
+| What | Where | Licence |
+|---|---|---|
+| Argentron's code: everything not named below | the whole repository | LGPL-2.1 |
+| Code translated from Open CASCADE Technology | `clip.rs`, `fork.rs`, `nsections.rs` and `step6b_faces.rs` in `Adapters/SolidCore/adapter/src` | LGPL-2.1 |
+| Open CASCADE Technology | `third_party/OCCT` (submodule) | LGPL-2.1 with the Open CASCADE Exception |
+| Code adapted from SolidCraft | `iges_in.rs`, `iges_out.rs` and the container in `glb.rs` in `Adapters/SolidCore/exchange/src`; the builder in `Adapters/SolidCore/scene/src/bvh.rs`; parts of `inspect.rs` and `kcompat/trims.rs` in `Adapters/SolidCore/adapter/src` | Apache-2.0, our changes LGPL-2.1 |
+| solidcore | not in this repository; the build fetches it, and the binary packages contain it | Apache-2.0 |
+| Draco | `third_party/draco` (submodule) | Apache-2.0 |
+
+The text of the Apache License 2.0 is in [Adapters/SolidCore/licenses/LICENSE](Adapters/SolidCore/licenses/LICENSE).
+[NOTICE](NOTICE) has the copyright notices.

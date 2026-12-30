@@ -2,8 +2,9 @@ MechFaber.CadKernel
 Copyright (c) 2026-27 Argentron Technologies Private Limited
 
 Licensed under the GNU Lesser General Public License, version 2.1 (see LICENSE).
-The work of others named below keeps its own licence; LICENSE-APACHE.txt is the
-text of the Apache License, Version 2.0.
+The work of others named below keeps its own licence. The table in README.md says
+which files are under which. The text of the Apache License, Version 2.0, is in
+Adapters/SolidCore/licenses/LICENSE.
 
 -------------------------------------------------------------------------------
 solidcore (https://github.com/tangency-labs/solidcore), Copyright (c) 2026 The
@@ -15,9 +16,11 @@ packages contain a solidcore modified by Argentron Technologies
 holds its full notice.
 
 SolidCraft, Copyright (c) the SolidCraft authors, MIT OR Apache-2.0, used here
-under the Apache License 2.0. The IGES reader and writer, the GLB container,
-the scene's bounding volume hierarchy and parts of the adapter are adapted from
-it; each file says so.
+under the Apache License 2.0. Adapted from it, and changed by Argentron
+Technologies, are, in Adapters/SolidCore: exchange/src/iges_in.rs,
+exchange/src/iges_out.rs, the container in exchange/src/glb.rs, the builder in
+scene/src/bvh.rs, and parts of adapter/src/inspect.rs and
+adapter/src/kcompat/trims.rs. Each file says so.
 
 Draco (third_party/draco), Copyright Google Inc., Apache License 2.0.
 
