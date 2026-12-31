@@ -123,6 +123,8 @@ cargo test --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfca
 dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release
 ```
 
+Builds go into the `artifacts` folder. To delete them: `git clean -xdf artifacts`.
+
 <details>
 <summary><b>Build the Open CASCADE package</b></summary>
 
@@ -143,13 +145,15 @@ Then run `Bindings/DotNet/OCCT/build/build-native.ps1` on Windows, or `build-nat
 
 This builds on [our solidcore](https://github.com/Argentron-Technologies/solidcore):
 [the original](https://github.com/tangency-labs/solidcore) with the fixes and speed-ups its `kernel-fixes.md` lists. To
-build on another copy of it, name that copy in `.cargo/config.toml`, which git ignores:
+build on another copy of it, name that copy in `.cargo/local.toml`, which git ignores:
 
 ```toml
 [patch."https://github.com/Argentron-Technologies/solidcore"]
 solidcore = { path = "/path/to/solidcore/crates/solidcore" }
 # the same for solidcore-ops, -record, -tess, -step and -convert
 ```
+
+Then give that file to every cargo command: `cargo --config .cargo/local.toml build --release -p solidcore-ffi`.
 
 </details>
 

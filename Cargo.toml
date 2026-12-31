@@ -18,7 +18,7 @@ version = "0.3.7"
 
 [workspace.dependencies]
 # The solidcore kernel with Argentron's fixes and speed-ups (kernel-fixes.md there), at a pinned commit. To build on
-# another copy of it, name that copy in a [patch] section of .cargo/config.toml (git-ignored); see README.md.
+# another copy of it, name that copy in a [patch] section of .cargo/local.toml (git-ignored); see README.md.
 solidcore = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
 solidcore-ops = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }
 solidcore-record = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "963e6ec9878591d41dae712cb947cddd9d8935e3" }

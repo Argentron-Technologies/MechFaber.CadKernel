@@ -5,7 +5,7 @@ The public names match `MechFaber.CadKernel.OCCT`, so code moves from one to the
 differences below.
 
 Build the native library first (`cargo build --release -p solidcore-ffi` in the repository root). The .NET build
-takes it from `target/release`, or from `-p:SolidCoreNativePath=...`.
+takes it from `artifacts/cargo/release`, or from `-p:SolidCoreNativePath=...`.
 
 ## Differences from MechFaber.CadKernel.OCCT
 

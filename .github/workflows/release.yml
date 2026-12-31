@@ -32,11 +32,11 @@ jobs:
       - name: Build what ships
         run: cargo build --locked --profile dist -p solidcore-ffi
       - name: Test what ships
-        run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release "-p:SolidCoreNativePath=${{ github.workspace }}/target/dist/${{ matrix.file }}"
+        run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release "-p:SolidCoreNativePath=${{ github.workspace }}/artifacts/cargo/dist/${{ matrix.file }}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-${{ matrix.rid }}
-          path: target/dist/${{ matrix.file }}
+          path: artifacts/cargo/dist/${{ matrix.file }}
           if-no-files-found: error
           retention-days: 1
 

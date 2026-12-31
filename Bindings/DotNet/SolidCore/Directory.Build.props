@@ -8,6 +8,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Deterministic>true</Deterministic>
+    <!-- What a build makes is in one folder, artifacts at the repository's root. -->
+    <UseArtifactsOutput>true</UseArtifactsOutput>
+    <ArtifactsPath>$(MSBuildThisFileDirectory)../../../artifacts/dotnet</ArtifactsPath>
   </PropertyGroup>
 
   <!-- The prebuilt native library (solidcore-ffi, crate name solidcore_native).
@@ -28,7 +31,7 @@
     <SolidCoreNativeRidDefault>linux-x64</SolidCoreNativeRidDefault>
   </PropertyGroup>
   <PropertyGroup>
-    <SolidCoreNativePath Condition="'$(SolidCoreNativePath)' == ''">$(MSBuildThisFileDirectory)../../../target/release/$(SolidCoreNativeFile)</SolidCoreNativePath>
+    <SolidCoreNativePath Condition="'$(SolidCoreNativePath)' == ''">$(MSBuildThisFileDirectory)../../../artifacts/cargo/release/$(SolidCoreNativeFile)</SolidCoreNativePath>
     <SolidCoreNativeRid Condition="'$(SolidCoreNativeRid)' == ''">$(SolidCoreNativeRidDefault)</SolidCoreNativeRid>
   </PropertyGroup>
 
