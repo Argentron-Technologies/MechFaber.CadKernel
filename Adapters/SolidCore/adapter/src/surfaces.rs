@@ -114,7 +114,7 @@ pub fn face_surfaces(rec: &Record, tori: &[Option<([f64; 3], [f64; 3], f64, f64)
         };
         out.kind.push(k);
         out.data_offsets.push(out.data.len() as u32);
-        let pk = match &f.nurbs {
+        let pk = match f.nurbs.as_deref() {
             Some(n @ (Surface::Spline { .. } | Surface::RationalSpline { .. })) => encode(n, &mut out.param_data),
             _ => surface_kind::OTHER,
         };

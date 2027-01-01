@@ -349,7 +349,7 @@ fn tight_domain(f: &RFace) -> [[f64; 2]; 2] {
         for l in &f.loops {
             let RLoop::Edges { edges } = l else { continue };
             for u in edges {
-                let vals: Vec<Option<f64>> = match &u.pcurve {
+                let vals: Vec<Option<f64>> = match &*u.pcurve {
                     Curve2::Spline { points, .. } => points.iter().map(|p| Some(p[k])).collect(),
                     Curve2::RationalSpline { homogeneous, .. } => {
                         homogeneous.iter().map(|h| (h[2].is_finite() && h[2] > 0.0).then(|| h[k] / h[2])).collect()

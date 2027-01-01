@@ -17,15 +17,18 @@ concurrency:
 
 jobs:
   test:
-    name: Test (${{ matrix.os }})
+    name: Test (${{ matrix.rid }})
     strategy:
       fail-fast: false
       matrix:
-        # While the repository is private its minutes are counted (macOS tenfold), so a push tests Linux alone.
-        # "Run workflow" tests all three, and so does every push once the repository is public.
-        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' || !github.event.repository.private) && '["ubuntu-24.04", "windows-2025", "macos-15"]' || '["ubuntu-24.04"]') }}
+        # the machines release.yml builds on, so that it finds the kernel compiled here
+        include:
+          - { os: ubuntu-22.04, rid: linux-x64, file: libsolidcore_native.so }
+          - { os: windows-2025, rid: win-x64, file: solidcore_native.dll }
+          - { os: macos-15, rid: osx-arm64, file: libsolidcore_native.dylib }
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    # the kernel alone takes half an hour and more to compile on these machines; later runs find it in the cache
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,16 +37,18 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: ". -> artifacts/cargo"
+          shared-key: kernel-${{ matrix.rid }}
+          save-if: ${{ github.ref == 'refs/heads/main' }}
           cache-on-failure: true # the kernel is the long part, and a failed test does not make it stale
       - name: Watch the memory
         if: runner.os == 'Linux'
         run: nohup sh -c 'while sleep 15; do echo "$(date +%T) $(free -m | awk "/Mem/{print \"used \" \$3 \" of \" \$2} /Swap/{print \"swap \" \$3}" | xargs)"; done' > "$RUNNER_TEMP/memory.txt" 2>&1 &
       - name: Build the native libraries
-        run: cargo build --locked --release -p solidcore-ffi -p mfcad-ffi
+        run: cargo build --locked --profile dist -p solidcore-ffi -p mfcad-ffi
       - name: Memory at its highest
         if: always() && runner.os == 'Linux'
         run: sort -t' ' -k3,3n -k7,7n "$RUNNER_TEMP/memory.txt" | tail -2; sort -t' ' -k7,7n "$RUNNER_TEMP/memory.txt" | tail -2
       - name: Rust tests
-        run: cargo test --locked --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
+        run: cargo test --locked --profile dist -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
       - name: .NET tests
-        run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release
+        run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release "-p:SolidCoreNativePath=${{ github.workspace }}/artifacts/cargo/dist/${{ matrix.file }}"
