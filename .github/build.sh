@@ -27,6 +27,17 @@ else
   maturin=(uvx "$MATURIN")
 fi
 
+# On a Mac, maturin gives every crate the linker flags that only the Python module needs, and the kernel would be compiled
+# again for them. The module's build.rs sets them for itself, so maturin gets a cargo that leaves its flags out. The
+# oldest macOS is the one maturin picks, set here so that the kernel is compiled for it from the start.
+if [ "$(uname -s)" = Darwin ]; then
+  export MACOSX_DEPLOYMENT_TARGET=11.0
+  shim=$(mktemp -d)
+  printf '#!/bin/sh\nunset CARGO_ENCODED_RUSTFLAGS\nexec "%s" "$@"\n' "$(command -v cargo)" > "$shim/cargo"
+  chmod +x "$shim/cargo"
+  maturin=(env "PATH=$shim:$PATH" "${maturin[@]}")
+fi
+
 cargo build --locked --profile dist -p solidcore-ffi -p mfcad-ffi -p mfcad-solidcore-py
 
 # The kernel is compiled by now, and the wheel has to take it from there.
