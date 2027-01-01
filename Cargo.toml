@@ -8,13 +8,15 @@ members = [
     "Adapters/SolidCore/draco",      # solidcore-draco: Draco mesh compression
     "Bindings/CABI",                 # mfcad-ffi: C ABI over the trait (mfcad_native)
     "Bindings/DotNet/SolidCore/native", # solidcore-ffi: MechFaber.CadKernel.SolidCore's native library (solidcore_native)
+    "Bindings/Python/native",        # mfcad-py: a kernel's operations for Python, shared by every adapter
+    "Bindings/Python/SolidCore",     # mfcad-solidcore-py: mechfaber_cad_solidcore._native
 ]
 exclude = ["third_party"]
 
 [workspace.package]
 edition = "2021"
 license = "LGPL-2.1-only"
-version = "0.3.8"
+version = "0.3.9"
 
 [workspace.dependencies]
 # The solidcore kernel with Argentron's fixes and speed-ups (kernel-fixes.md there), at a pinned commit. To build on

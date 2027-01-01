@@ -80,13 +80,19 @@ package and where the two differ.
 |---|---|---|---|
 | `MechFaber.CadKernel.SolidCore` | [solidcore](https://github.com/Argentron-Technologies/solidcore) | .NET 11 | LGPL-2.1 |
 | `MechFaber.CadKernel.OCCT` | Open CASCADE Technology 8 | .NET 10 | LGPL-2.1 |
+| `mechfaber-cad-solidcore` | solidcore | Python 3.10 and later | LGPL-2.1, and Apache-2.0 for the solidcore in it |
+
+```sh
+dotnet add package MechFaber.CadKernel.SolidCore
+```
 
 The solidcore package keeps the public names of the Open CASCADE one, so much of your code moves over by changing the
-namespace. The platforms are Windows x64, Linux x64 and macOS on Apple silicon. The packages are not on NuGet yet:
-[build them from source](#build-from-source).
+namespace. The platforms are Windows x64, Linux x64 and macOS on Apple silicon. The Open CASCADE package is not on NuGet
+yet: [build it from source](#build-from-source).
 
-**Python?** Use `mechfaber-build123d`, a kernel-independent implementation of build123d. It lives in its own repository
-and its solidcore adapter is built from the Rust code here.
+**Python?** Use `mechfaber-build123d`, a kernel-independent implementation of build123d. It lives in its own repository.
+The compiled module it runs on, `mechfaber-cad-solidcore`, comes from here, in the same build as the .NET package. Its
+wheels are on each [release](https://github.com/Argentron-Technologies/MechFaber.CadKernel/releases) from 0.3.9 on.
 
 ## How it fits together
 
@@ -109,6 +115,7 @@ solidcore is the kernel behind the contract today. The Open CASCADE package bind
 | `Adapters/SolidCore` | The contract on solidcore, with glTF, STL and IGES exchange, Draco compression and the interference scene |
 | `Bindings/DotNet/SolidCore` | `MechFaber.CadKernel.SolidCore` and its native library |
 | `Bindings/DotNet/OCCT` | `MechFaber.CadKernel.OCCT` and its native library, over OCCT itself |
+| `Bindings/Python` | The compiled Python module over the contract, and `mechfaber-cad-solidcore`, its package on solidcore |
 | `Bindings/CABI` | A small C interface to the contract |
 | `third_party` | The C++ libraries, as submodules: Draco, and the OCCT fork that `MechFaber.CadKernel.OCCT` is built from. solidcore is Rust, so Cargo fetches it, at the commit `Cargo.toml` pins |
 
@@ -122,6 +129,9 @@ cargo build --release -p solidcore-ffi -p mfcad-ffi
 cargo test --release -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
 dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release
 ```
+
+`bash .github/build.sh` makes what a release ships: the .NET library and the Python wheel, from one compile of the
+kernel. It needs [uv](https://docs.astral.sh/uv/), and Docker on Linux.
 
 Builds go into the `artifacts` folder. To delete them: `git clean -xdf artifacts`.
 

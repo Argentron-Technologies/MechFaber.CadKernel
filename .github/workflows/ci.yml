@@ -43,8 +43,13 @@ jobs:
       - name: Watch the memory
         if: runner.os == 'Linux'
         run: nohup sh -c 'while sleep 15; do echo "$(date +%T) $(free -m | awk "/Mem/{print \"used \" \$3 \" of \" \$2} /Swap/{print \"swap \" \$3}" | xargs)"; done' > "$RUNNER_TEMP/memory.txt" 2>&1 &
-      - name: Build the native libraries
-        run: cargo build --locked --profile dist -p solidcore-ffi -p mfcad-ffi
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: false
+      - name: Build the native libraries and the Python wheel
+        shell: bash
+        run: bash .github/build.sh
       - name: Memory at its highest
         if: always() && runner.os == 'Linux'
         run: sort -t' ' -k3,3n -k7,7n "$RUNNER_TEMP/memory.txt" | tail -2; sort -t' ' -k7,7n "$RUNNER_TEMP/memory.txt" | tail -2
@@ -52,3 +57,8 @@ jobs:
         run: cargo test --locked --profile dist -p mfcad-kernel -p mfcad-solidcore -p solidcore-ffi -p mfcad-ffi
       - name: .NET tests
         run: dotnet test Bindings/DotNet/SolidCore/MechFaber.CadKernel.SolidCore.slnx -c Release "-p:SolidCoreNativePath=${{ github.workspace }}/artifacts/cargo/dist/${{ matrix.file }}"
+      - name: The Python wheel loads and models
+        shell: bash
+        run: |
+          uv venv && uv pip install --no-deps artifacts/wheels/*.whl && uv pip install numpy
+          uv run --no-project python Bindings/Python/SolidCore/tests/smoke.py
