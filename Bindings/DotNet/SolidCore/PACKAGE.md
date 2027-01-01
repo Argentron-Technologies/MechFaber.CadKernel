@@ -1,3 +1,5 @@
+![MechFaber](https://raw.githubusercontent.com/Argentron-Technologies/MechFaber.CadKernel/main/docs/icon-96.png)
+
 # MechFaber.CadKernel.SolidCore
 
 Exact solid modelling for .NET, on the solidcore CAD kernel. Part of the
