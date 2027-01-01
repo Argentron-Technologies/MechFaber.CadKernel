@@ -23,7 +23,7 @@ jobs:
       matrix:
         # the machines release.yml builds on, so that it finds the kernel compiled here
         include:
-          - { os: ubuntu-22.04, rid: linux-x64, file: libsolidcore_native.so }
+          - { os: ubuntu-22.04, rid: linux-x64, file: libsolidcore_native.so, cache: manylinux_2_28-x64 }
           - { os: windows-2025, rid: win-x64, file: solidcore_native.dll }
           - { os: macos-15, rid: osx-arm64, file: libsolidcore_native.dylib }
     runs-on: ${{ matrix.os }}
@@ -37,7 +37,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: ". -> artifacts/cargo"
-          shared-key: kernel-${{ matrix.rid }}
+          shared-key: kernel-${{ matrix.cache || matrix.rid }}
           save-if: ${{ github.ref == 'refs/heads/main' }}
           cache-on-failure: true # the kernel is the long part, and a failed test does not make it stale
       - name: Watch the memory

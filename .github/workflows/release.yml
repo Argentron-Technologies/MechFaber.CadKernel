@@ -19,8 +19,9 @@ jobs:
     strategy:
       matrix:
         include:
-          # the oldest Linux on offer: a library built on it loads on newer ones, and not the other way round
-          - { os: ubuntu-22.04, rid: linux-x64, file: libsolidcore_native.so }
+          # build.sh compiles for Linux inside the manylinux_2_28 image. Its compiled files have a cache of their own: what
+          # the machine itself compiled, macros included, does not load in there.
+          - { os: ubuntu-22.04, rid: linux-x64, file: libsolidcore_native.so, cache: manylinux_2_28-x64 }
           - { os: windows-2025, rid: win-x64, file: solidcore_native.dll }
           - { os: macos-15, rid: osx-arm64, file: libsolidcore_native.dylib }
     runs-on: ${{ matrix.os }}
@@ -34,7 +35,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: ". -> artifacts/cargo"
-          shared-key: kernel-${{ matrix.rid }}
+          shared-key: kernel-${{ matrix.cache || matrix.rid }}
           save-if: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
