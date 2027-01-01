@@ -6,12 +6,19 @@ build-backend = "maturin"
 [project]
 name = "mechfaber-cad-solidcore"
 version = "2.3.9"
-description = "The solidcore CAD kernel for mechfaber-cad-kernel"
+description = "The solidcore CAD kernel for Python, used by mechfaber-build123d"
+readme = "README.md"
+authors = [{name = "Argentron Technologies"}]
+keywords = ["cad", "brep", "step", "kernel", "build123d", "mechfaber"]
 requires-python = ">=3.10"
 license = "LGPL-2.1-only AND Apache-2.0"
 license-files = ["licenses/*"]
 classifiers = ["Programming Language :: Rust", "Programming Language :: Python :: 3"]
 dependencies = ["mechfaber-cad-kernel>=2.0,<3", "numpy>=1.21"]
+
+[project.urls]
+Homepage = "https://mechfaber.com"
+Source = "https://github.com/Argentron-Technologies/MechFaber.CadKernel"
 
 [project.entry-points."mechfaber_cad_kernel.adapters"]
 solidcore = "mechfaber_cad_solidcore._native"
