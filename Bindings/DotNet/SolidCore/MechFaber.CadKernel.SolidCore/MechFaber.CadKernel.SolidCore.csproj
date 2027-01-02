@@ -10,7 +10,7 @@
 
   <PropertyGroup>
     <PackageId>MechFaber.CadKernel.SolidCore</PackageId>
-    <Version>0.3.9</Version>
+    <Version>0.3.10</Version>
     <Authors>Argentron Technologies</Authors>
     <Copyright>Copyright (c) 2026-27 Argentron Technologies Private Limited</Copyright>
     <PackageLicenseExpression>LGPL-2.1-only AND Apache-2.0</PackageLicenseExpression>

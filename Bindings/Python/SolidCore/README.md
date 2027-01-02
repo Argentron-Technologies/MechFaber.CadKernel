@@ -20,7 +20,7 @@ You do not import this package yourself. It registers with `mechfaber-cad-kernel
 
 There are wheels for Windows x64, Linux x64 (glibc 2.28 or later) and macOS on Apple silicon, for Python 3.10 and later.
 
-Version 2.3.9 is built from [MechFaber.CadKernel](https://github.com/Argentron-Technologies/MechFaber.CadKernel) 0.3.9,
+Version 2.3.10 is built from [MechFaber.CadKernel](https://github.com/Argentron-Technologies/MechFaber.CadKernel) 0.3.10,
 and the same pattern holds for later ones. Part of the [MechFaber](https://mechfaber.com) Community project.
 
 ## Licence

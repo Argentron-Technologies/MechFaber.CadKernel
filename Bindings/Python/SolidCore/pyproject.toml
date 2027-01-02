@@ -2,10 +2,10 @@
 requires = ["maturin>=1.9,<2"]
 build-backend = "maturin"
 
-# The version: 2 is the interface's (mechfaber-cad-kernel 2.x), and the rest is CadKernel's, so 2.3.9 comes from 0.3.9.
+# The version: 2 is the interface's (mechfaber-cad-kernel 2.x), and the rest is CadKernel's, so 2.3.10 comes from 0.3.10.
 [project]
 name = "mechfaber-cad-solidcore"
-version = "2.3.9"
+version = "2.3.10"
 description = "The solidcore CAD kernel for Python, used by mechfaber-build123d"
 readme = "README.md"
 authors = [{name = "Argentron Technologies"}]

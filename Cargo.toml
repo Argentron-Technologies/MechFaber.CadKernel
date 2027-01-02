@@ -16,7 +16,7 @@ exclude = ["third_party"]
 [workspace.package]
 edition = "2021"
 license = "LGPL-2.1-only"
-version = "0.3.9"
+version = "0.3.10"
 
 [workspace.dependencies]
 # The solidcore kernel with Argentron's fixes and speed-ups (kernel-fixes.md there), at a pinned commit. To build on
@@ -27,8 +27,10 @@ solidcore-record = { git = "https://github.com/Argentron-Technologies/solidcore"
 solidcore-tess = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "bc5c4a542090027e3668bf4a9e6a464907a14233" }
 solidcore-step = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "bc5c4a542090027e3668bf4a9e6a464907a14233" }
 solidcore-convert = { git = "https://github.com/Argentron-Technologies/solidcore", rev = "bc5c4a542090027e3668bf4a9e6a464907a14233" }
-# The allocator of the shipped library. local_dynamic_tls: on Linux they are loaded at run time (dlopen).
-mimalloc = { version = "0.1.52", default-features = false, features = ["local_dynamic_tls"] }
+# The allocator of the shipped library. local_dynamic_tls: on Linux they are loaded at run time (dlopen). Not older than
+# 3.7.3: before it, once the thread that loaded the library had ended, a later thread could crash in its first
+# allocation (PackageTest starts with that).
+mimalloc = { version = "3.7.3",default-features = false, features = ["local_dynamic_tls"] }
 
 # Day-to-day builds and every test gate: optimised, but incremental and split into 256 codegen units, so a change to
 # the (1.2M-line) kernel crate recompiles only what changed (measured on the Mac mini: a kernel-change rebuild
